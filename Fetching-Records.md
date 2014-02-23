@@ -19,6 +19,8 @@ If you want to use the current controller's action, make sure to call `to_sym` o
 @articles = Article.accessible_by(current_ability, params[:action].to_sym)
 ```
 
+**Be careful what you convert to a symbol, because `params[:option].to_sym` can be easily exploited and used to DoS your application.**
+
 This is an Active Record scope so other scopes and pagination can be chained onto it.
 
 As of CanCan 1.3, this will work with multiple `can` calls which allows you to define complex permission logic and have it translate properly to SQL. Special thanks to [[funny-falcon|https://github.com/funny-falcon]] for this feature.
