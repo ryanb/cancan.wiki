@@ -45,6 +45,14 @@ end
 Custom matcher, helps test code make more sense:
 
 ```ruby
+    # When testing, make sure your user has an id otherwise a nil foreign key will match on new records.
+    # ability.rb - only update/destroy records you own
+    # cannot [:update, :destroy], Note 
+    # can [:update, :destroy], Note, user_id: user.id
+    # ability_spec.rb
+    # User.new.should_not have_ability([:update, :destroy], for: Note.new
+    # will fail since note.user_id(nil) = user.id(nil) even though user is not the owner
+
     # e.g.:
     # @user.should have_ability(:create, for: Post.new)
     # @user.should have_ability([:create, :read], for: Post.new)
