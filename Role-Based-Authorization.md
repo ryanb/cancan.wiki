@@ -61,7 +61,7 @@ def roles
 end
 ```
 
-If you're using devise, don't forget to add `attr_accessible :roles` to you user model.
+If you're using [devise](https://github.com/plataformatec/devise), don't forget to add `attr_accessible :roles` to you user model.
 
 You can use checkboxes in the view for setting these roles.
 
