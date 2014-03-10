@@ -14,6 +14,7 @@
 
 ### More about Abilities
 
+* [[Defining Abilities with Blocks]]
 * [[Testing Abilities]]
 * [[Debugging Abilities]]
 * [[Ability Precedence]]
