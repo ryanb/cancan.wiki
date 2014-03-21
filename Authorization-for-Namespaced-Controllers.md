@@ -62,11 +62,25 @@ I have not tested it extensively yet.
 
 ##Limitations of this approach
 
-While this approach handles the permissions of the controller actions themselves ok, it can be problematic in the views. Let's say we have a namespaced admin section and if the user is logged in and has permissions to view it then we want to show them a link to that section
+While this approach handles the permissions of the controller actions themselves ok, it can be problematic in the views. Let's say we have a namespaced admin section that shows page statistics. If a user is logged in and has the relevant permissions then we want to show them a link to the stats section:
 
     # static_pages#show
     if can? :stats, @page
        link_to "page stats", stats_admin_page
+    end
+
+    #ability.rb
+    class Ability
+      include CanCan::Ability
+
+      def initialize(user, controller_namespace)
+        case controller_namespace
+          when 'Admin'
+            can :stats, Page if user.admin?
+          else
+            # rules for non-admin controllers here
+        end
+      end
     end
 
 In theory this should work however the permissions are evaluated in the context of the `static_pages` controller which is not in the admin namespace. The permission will therefore always evaluate to false since it takes no context argument. 
