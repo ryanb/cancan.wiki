@@ -70,6 +70,8 @@ if can? :stats, @page
    link_to "page stats", stats_admin_page
 end
 ```
+
+```
 class Ability
   include CanCan::Ability
 
