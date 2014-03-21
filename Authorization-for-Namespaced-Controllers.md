@@ -59,3 +59,17 @@ end
 ```
 
 I have not tested it extensively yet.
+
+##Limitations of this approach
+
+While this approach handles the permissions of the controller actions themselves ok, it can be problematic in the views.
+
+e.g. let's say we have a namespaced admin section and if the user is logged in and has permissions to view it then we want to show them a link to that section
+
+   # static_pages#show
+   if can? :stats, @page
+      link_to "page stats", stats_admin_page
+   end
+
+In theory this should work however the permissions are evaluated in the context of the `static_pages` controller which is not in the admin namespace. The permission will therefore always evaluate to false since it takes no context argument. 
+
