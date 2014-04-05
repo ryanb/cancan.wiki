@@ -61,7 +61,23 @@ def roles
 end
 ```
 
-If you're using [devise](https://github.com/plataformatec/devise), don't forget to add `attr_accessible :roles` to you user model.
+If you're using [devise](https://github.com/plataformatec/devise) without strong parameters, don't forget to add `attr_accessible :roles` to you user model.
+
+If you're using [devise](https://github.com/plataformatec/devise) with [strong_parameters](https://github.com/rails/strong_parameters‎), either as a gem in a Rails 3 app, or as is built-in in Rails 4, dont forget to add the roles to the permitted list in the controller
+
+```ruby
+class ApplicationController < ActionController::Base
+  before_filter :configure_permitted_parameters, if: :devise_controller?
+
+  protected
+
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.for(:sign_up) {|u| u.permit(:email, :password, :password_confirmation, roles: [])}
+  end
+end
+```
+
+See the section on [strong parameters](https://github.com/plataformatec/devise#strong-parameters) in the Devise documentation.
 
 You can use checkboxes in the view for setting these roles.
 
