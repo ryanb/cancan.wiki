@@ -61,8 +61,8 @@ class ProjectsController < ApplicationController
 
   private
 
-  def assign_fixed_attributes_for(action, trade)
-    current_ability.attributes_for(action, trade.class).each do |key, value|
+  def assign_fixed_attributes_for(action, object)
+    current_ability.attributes_for(action, object.class).each do |key, value|
       trade.send("#{key}=", value)
     end
   end
