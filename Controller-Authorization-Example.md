@@ -23,18 +23,14 @@ class ProjectsController < ApplicationController
 
   def new
     @project = Project.new
-    current_ability.attributes_for(:new, Project).each do |key, value|
-      @project.send("#{key}=", value)
-    end
+    assign_fixed_attributes_for :new, @project
     @project.attributes = params[:project]
     authorize! :new, @project
   end
 
   def create
     @project = Project.new
-    current_ability.attributes_for(:create, Project).each do |key, value|
-      @project.send("#{key}=", value)
-    end
+    assign_fixed_attributes_for :create, @project
     @project.attributes = params[:project]
     authorize! :create, @project
   end
@@ -62,6 +58,15 @@ class ProjectsController < ApplicationController
     end
     authorize!(:some_other_action, @project || Project)
   end
+
+  private
+
+  def assign_fixed_attributes_for(action, trade)
+    current_ability.attributes_for(action, trade.class).each do |key, value|
+      trade.send("#{key}=", value)
+    end
+  end
+
 end
 ```
 
