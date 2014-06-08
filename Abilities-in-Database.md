@@ -91,7 +91,7 @@ def eval_cancan_action(action)
 end
 
 def write_permission(class_name, cancan_action, name, description, force_id_1 = false)
-  permission  = Permission.find(:first, :conditions => ["subject_class = ? and action = ?", class_name, cancan_action]) 
+  permission  = Permission.where(subject_class: modell, action: cancan_action).first
   if not permission
     permission = Permission.new
     permission.id = 1 if force_id_1
