@@ -1,4 +1,4 @@
-After [[abilities are defined|Defining Abilities]], you can use the `can?` method in the controller or view to check the user's permission for a given action and object.
+After [[Defining Abilities]], you can use the `can?` method in the controller or view to check the user's permission for a given action and object.
 
 ```ruby
 can? :destroy, @project
