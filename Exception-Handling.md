@@ -16,6 +16,7 @@ The message can also be customized through internationalization.
 # in config/locales/en.yml
 en:
   unauthorized:
+    default: "Default error message text."
     manage:
       all: "Not authorized to %{action} %{subject}."
       user: "Not allowed to manage other user accounts."
