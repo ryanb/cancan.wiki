@@ -19,11 +19,6 @@ This will fetch the project using `Project.find(params[:project_id])` on every c
 
 If the resource name (`:project` in this case) does not match the controller then it will be considered a parent resource. You can manually specify parent/child resources using the `:parent => false` option.
 
-Finally, set the following in a `before_filter` to really check the project of requested task.
-```ruby
-@project = @task.project if @task
-```
-
 
 ## Nested through method
 
