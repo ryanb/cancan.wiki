@@ -74,4 +74,4 @@ The most complex behavior is inside the new and create actions. There it is sett
 
 See [[Authorizing Controller Actions]] for details on what options you can pass to the `load_and_authorize_resource`.
 
-SECURITY WARNING: Rails 4 application generator (`rails generate controller (or scaffold)`) creates a `before_filter` in controllers containing `@item = Item.find(param[:id])` which overrides CanCan's `load_resource`. This can lead to unexpected security issues as described in Issue #1014 .
+SECURITY WARNING: Rails 4 application generator (`rails generate controller (or scaffold)`) creates a `before_filter` in controllers containing `@item = Item.find(param[:id])` which overrides CanCan's `load_resource`. This can lead to unexpected security issues as described in [Issue #1014](../issues/1014).
