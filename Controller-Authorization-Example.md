@@ -73,3 +73,5 @@ end
 The most complex behavior is inside the new and create actions. There it is setting some initial attribute values based on what the given user has permission to access. For example, if the user is only allowed to create projects where the "visible" attribute is true, then it would automatically set this upon building it.
 
 See [[Authorizing Controller Actions]] for details on what options you can pass to the `load_and_authorize_resource`.
+
+SECURITY WARNING: Rails 4 application generator (`rails generate controller (or scaffold)`) creates a `before_filter` in controllers containing `@item = Item.find(param[:id])` which overrides CanCan's `load_resource`. This can lead to unexpected security issues as described in Issue #1014 .
