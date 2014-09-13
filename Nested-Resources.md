@@ -75,7 +75,7 @@ Here it will check both the `@project` and `@event` variables and fetch the task
 before_filter :authorize_parent
 private
 def authorize_parent
-  authorize! :read, (@event || @project)
+  authorize! :read, (@project || @event)
 end
 ```
 
