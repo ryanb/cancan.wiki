@@ -6,7 +6,7 @@ can :update, Project do |project|
 end
 ```
 
-If the block returns true then the user has that ability, otherwise he will be denied access.
+If the block returns true then the user has that ability, otherwise they will be denied access.
 
 ## Only for Object Attributes
 
