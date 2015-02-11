@@ -42,63 +42,7 @@ describe "User" do
 end
 ```
 
-Custom matcher, helps test code make more sense:
-
-```ruby
-    # When testing, make sure your user has an id otherwise a nil foreign key will match on new records.
-    # ability.rb - only update/destroy records you own
-    # cannot [:update, :destroy], Note 
-    # can [:update, :destroy], Note, user_id: user.id
-    # ability_spec.rb
-    # User.new.should_not have_ability([:update, :destroy], for: Note.new
-    # will fail since note.user_id(nil) = user.id(nil) even though user is not the owner
-
-    # e.g.:
-    # @user.should have_ability(:create, for: Post.new)
-    # @user.should have_ability([:create, :read], for: Post.new)
-    # @user.should have_ability({create: true, read: false, update: false, destroy: true}, for: Post.new)
-    RSpec::Matchers.define :have_ability do |ability_hash, options = {}|
-      match do |user|
-        ability         = Ability.new(user)
-        target          = options[:for]
-        @ability_result = {}
-        ability_hash    = {ability_hash => true} if ability_hash.is_a? Symbol # e.g.: :create => {:create => true}
-        ability_hash    = ability_hash.inject({}){|_, i| _.merge({i=>true}) } if ability_hash.is_a? Array # e.g.: [:create, :read] => {:create=>true, :read=>true}
-        ability_hash.each do |action, true_or_false|
-          @ability_result[action] = ability.can?(action, target)
-        end
-        ability_hash == @ability_result
-      end
-
-      failure_message_for_should do |user|
-        ability_hash,options = expected
-        ability_hash         = {ability_hash => true} if ability_hash.is_a? Symbol # e.g.: :create
-        ability_hash         = ability_hash.inject({}){|_, i| _.merge({i=>true}) } if ability_hash.is_a? Array # e.g.: [:create, :read] => {:create=>true, :read=>true}
-        target               = options[:for]
-        message              = "expected User:#{user} to have ability:#{ability_hash} for #{target}, but actual result is #{@ability_result}"
-      end
-
-      #to clean up output of RSpec Documentation format
-      description do
-        target = expected.last[:for]
-        target = if target.class == Symbol
-          target.to_s.capitalize
-        elsif target.class == Class || target.class == Module
-          target.to_s.capitalize
-        else
-          target.class.name
-        end
-        authorized_abilities   = ability_hash.select{|key, val| val == true}
-        authorized_string      = "authorized to #{authorized_abilities.keys.join(", ")}"
-        unauthorized_abilities = ability_hash.select{|key, val| val == false}
-        unauthorized_string    = "unauthorized to #{unauthorized_abilities.keys.join(", ")}"
-        "be #{authorized_string unless authorized_abilities.empty?}" \
-        "#{' and ' unless authorized_abilities.empty? || unauthorized_abilities.empty?}" \
-        "#{unauthorized_string unless unauthorized_abilities.empty?}" \
-        " for #{target}"
-      end
-    end
-```
+**Alternatively**, use this custom matcher which helps test code make more sense: [cancan_matchers.rb](https://gist.github.com/fotinakis/3a532a0929f64b4b5352)
 
 ## Cucumber
 
@@ -109,7 +53,7 @@ By default, Cucumber will ignore the `rescue_from` call in the `ApplicationContr
 ActionController::Base.allow_rescue = true
 ```
 
-Alternatively, if you don't want to allow rescue on everything, you can tag individual scenarios with `@allow-rescue` tag.
+**Alternatively**, if you don't want to allow rescue on everything, you can tag individual scenarios with `@allow-rescue` tag.
 
 ```ruby
 @allow-rescue
