@@ -1,12 +1,16 @@
-# controllers/application_controller.rb
+Below is a simple example how to separate abilities for each role.<br/>
+Use a factory pattern and move responsibilities to appropriate ability files.
+
+```ruby
 class ApplicationController
   # @override
   def current_ability
     @current_ability ||= Ability::Factory.build(user)
   end
 end
- 
-# ability/factory.rb
+```
+
+```ruby
 class Ability::Factory
   def self.build(user)
     case user.role
@@ -16,10 +20,12 @@ class Ability::Factory
     end
   end
 end
- 
-# ability/editor.rb
+```
+
+```ruby
 class Ability::Editor < Ability
   def initialize(user)
     can :view, Report, last_modifier_id: user.id
   end
 end
+```
