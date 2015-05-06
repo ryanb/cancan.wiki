@@ -3,6 +3,7 @@
 * [[README|http://github.com/ryanb/cancan/#readme]]
 * [[Defining Abilities]]
 * [[Checking Abilities]]
+* [[Separating Abilities]]
 * [[Authorizing Controller Actions]]
 * [[Exception Handling]]
 * [[Ensure Authorization]]
