@@ -39,6 +39,8 @@ can :manage, :all if user.role == "admin"
 
 ## Many roles per user
 
+Please note that this method relies on the order of roles in `User::ROLES`. Roles should only be appended to this array and never shuffled or removed.
+
 It is possible to assign multiple roles to a user and store it into a single integer column using a [[bitmask|http://en.wikipedia.org/wiki/Mask_(computing)]]. First add a `roles_mask` integer column to your `users` table.
 
 ```bash
