@@ -80,7 +80,7 @@ Alternatively, if you want to test the controller behavior independently from wh
 def setup
   @ability = Object.new
   @ability.extend(CanCan::Ability)
-  @controller.stubs(:current_ability).returns(@ability)
+  allow(@controller).to receive(:current_ability).and_return(@ability)
 end
 
 test "render index if have read ability on project" do
