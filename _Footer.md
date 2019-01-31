@@ -1,1 +1,1 @@
-  hello, you should disable editing for this element
+This project is abandoned, see its successor: [CanCanCan](https://github.com/CanCanCommunity/cancancan)
