@@ -19,8 +19,8 @@ If you are testing the `Ability` class through RSpec there is a `be_able_to` mat
 ```ruby
 require "cancan/matchers"
 # ...
-ability.should be_able_to(:destroy, Project.new(:user => user))
-ability.should_not be_able_to(:destroy, Project.new)
+expect(ability).to be_able_to(:destroy, Project.new(:user => user))
+expect(ability).to_not be_able_to(:destroy, Project.new)
 ```
 
 Pro way ;)
@@ -36,7 +36,7 @@ describe "User" do
     context "when is an account manager" do
       let(:user){ Factory(:accounts_manager) }
 
-      it{ should be_able_to(:manage, Account.new) }
+      it{ expect(user).to be_able_to(:manage, Account.new) }
     end
   end
 end
